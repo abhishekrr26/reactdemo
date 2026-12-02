@@ -4,18 +4,15 @@ import "./App.css";
 
 function App() {
 
-  // Student list
   const [data, setData] = useState([]);
 
-  // Add student form
   const [name, setName] = useState("");
   const [roll, setRoll] = useState("");
   const [studentClass, setStudentClass] = useState("");
 
-  // Search
+
   const [search, setSearch] = useState("");
 
-  // Edit student
   const [editdata, setEditdata] = useState(null);
 
   const [editForm, setEditForm] = useState({
@@ -24,7 +21,6 @@ function App() {
     studentClass: ""
   });
 
-  // ADD STUDENT
   function handleSubmit(event) {
     event.preventDefault();
 
@@ -59,8 +55,6 @@ function App() {
     setRoll("");
     setStudentClass("");
   }
-
-  // EDIT STUDENT
   function editdataone(item) {
     setEditdata(item.id);
 
@@ -71,7 +65,6 @@ function App() {
     });
   }
 
-  // SAVE EDIT
   function saveEdit(id) {
 
     if (
@@ -112,12 +105,11 @@ function App() {
     setEditdata(null);
   }
 
-  // CANCEL EDIT
   function cancelEdit() {
     setEditdata(null);
   }
 
-  // DELETE STUDENT
+
   function deleteStudent(id) {
     setData(data.filter((item) => item.id !== id));
 
@@ -126,7 +118,7 @@ function App() {
     }
   }
 
-  // SEARCH STUDENT
+
   const filterdata = data.filter((item) => {
     return item.name.toLowerCase().includes(search.toLowerCase());
   });
@@ -135,7 +127,6 @@ function App() {
     <>
       <h1>Student List Management</h1>
 
-      {/* ADD FORM */}
 
       <form onSubmit={handleSubmit}>
 
@@ -163,16 +154,12 @@ function App() {
 
       </form>
 
-      {/* SEARCH */}
-
       <input
         className="search-input"
         placeholder="Search student by name"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
-
-      {/* STUDENT TABLE */}
 
       <div className="table-container">
 
